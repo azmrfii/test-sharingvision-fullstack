@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"log"
 	"net/http"
 	"os"
@@ -14,25 +15,29 @@ import (
 )
 
 var (
-	initOnce   sync.Once
+	initMu     sync.Mutex
 	appHandler http.Handler
-	initErr    error
 )
 
-func initApp() {
+func getHandler() (http.Handler, error) {
+	initMu.Lock()
+	defer initMu.Unlock()
+
+	if appHandler != nil {
+		return appHandler, nil
+	}
+
 	cfg := config.Load()
 
 	if os.Getenv("AUTO_MIGRATE") == "true" {
 		if err := database.EnsureDatabase(cfg); err != nil {
-			initErr = err
-			return
+			return nil, err
 		}
 	}
 
 	db, err := database.Connect(cfg, true)
 	if err != nil {
-		initErr = err
-		return
+		return nil, err
 	}
 
 	if os.Getenv("AUTO_MIGRATE") == "true" {
@@ -48,8 +53,7 @@ func initApp() {
 			)
 		`)
 		if err != nil {
-			initErr = err
-			return
+			return nil, err
 		}
 	}
 
@@ -60,16 +64,20 @@ func initApp() {
 	articleHandler.RegisterRoutes(mux)
 
 	appHandler = middleware.CORS(cfg.CORSOrigin, mux)
+	return appHandler, nil
 }
 
 func Handler(w http.ResponseWriter, r *http.Request) {
-	initOnce.Do(initApp)
-	if initErr != nil {
-		log.Printf("init error: %v", initErr)
+	h, err := getHandler()
+	if err != nil {
+		log.Printf("init error: %v", err)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
-		_, _ = w.Write([]byte(`{"error":"Gagal menginisialisasi koneksi database"}`))
+		_ = json.NewEncoder(w).Encode(map[string]string{
+			"error":  "Gagal menginisialisasi koneksi database",
+			"detail": err.Error(),
+		})
 		return
 	}
-	appHandler.ServeHTTP(w, r)
+	h.ServeHTTP(w, r)
 }

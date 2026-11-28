@@ -39,12 +39,16 @@ func (c Config) DSN(includeDB bool) string {
 		dbName = c.DBName
 	}
 
-	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true&multiStatements=true",
+	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true&multiStatements=true&timeout=5s",
 		c.DBUser, c.DBPassword, c.DBHost, c.DBPort, dbName,
 	)
 
 	if c.DBTLS != "" && c.DBTLS != "false" {
-		dsn += "&tls=" + c.DBTLS
+		if c.DBTLS == "true" {
+			dsn += "&tls=tidb"
+		} else {
+			dsn += "&tls=" + c.DBTLS
+		}
 	}
 
 	return dsn
