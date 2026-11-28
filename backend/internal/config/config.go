@@ -22,7 +22,7 @@ func Load() Config {
 	_ = godotenv.Load()
 
 	return Config{
-		AppPort:    getEnv("APP_PORT", getEnv("PORT", "8080")),
+		AppPort:    getEnv("PORT", getEnv("APP_PORT", "8080")),
 		DBHost:     getEnv("DB_HOST", "127.0.0.1"),
 		DBPort:     getEnv("DB_PORT", "3306"),
 		DBUser:     getEnv("DB_USER", "root"),

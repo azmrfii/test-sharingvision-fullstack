@@ -23,6 +23,21 @@ func EnsureDatabase(cfg config.Config) error {
 	return err
 }
 
+func EnsurePostsTable(db *sql.DB) error {
+	_, err := db.Exec(`
+		CREATE TABLE IF NOT EXISTS posts (
+			id INT AUTO_INCREMENT PRIMARY KEY,
+			title VARCHAR(200) NOT NULL,
+			content TEXT NOT NULL,
+			category VARCHAR(100) NOT NULL,
+			created_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			status VARCHAR(100) NOT NULL
+		)
+	`)
+	return err
+}
+
 func RunMigrations(db *sql.DB, dir string, direction string) error {
 	if _, err := db.Exec(`
 		CREATE TABLE IF NOT EXISTS schema_migrations (
