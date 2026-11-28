@@ -16,6 +16,12 @@ import (
 func main() {
 	cfg := config.Load()
 
+	if os.Getenv("AUTO_MIGRATE") == "true" {
+		if err := database.EnsureDatabase(cfg); err != nil {
+			log.Fatalf("ensure database failed: %v", err)
+		}
+	}
+
 	db, err := database.Connect(cfg, true)
 	if err != nil {
 		log.Fatalf("database connection failed: %v", err)
