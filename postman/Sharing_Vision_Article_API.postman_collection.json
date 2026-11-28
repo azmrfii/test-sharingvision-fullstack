@@ -1,0 +1,100 @@
+{
+  "info": {
+    "_postman_id": "a7b4f9c0-5e2d-4c8a-9f31-1b2e3d4c5a60",
+    "name": "Sharing Vision - Article API",
+    "description": "Postman Collection for Test Backend Sharing Vision (Post Article Microservice).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "article_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Pengenalan Arsitektur Microservice dengan Golang\",\n  \"content\": \"Arsitektur microservice membagi aplikasi besar menjadi beberapa layanan kecil yang berdiri sendiri dan berkomunikasi melalui API. Dengan menggunakan bahasa pemrograman Golang, layanan dapat dijalankan secara ringan, cepat, dan efisien dalam penggunaan memori sehingga sangat cocok untuk kebutuhan backend berskala besar di lingkungan produksi modern.\",\n  \"category\": \"Technology\",\n  \"status\": \"publish\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/",
+          "host": ["{{base_url}}"],
+          "path": ["article", ""]
+        }
+      }
+    },
+    {
+      "name": "2. Get Articles (Paging)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/10/0",
+          "host": ["{{base_url}}"],
+          "path": ["article", "10", "0"]
+        }
+      }
+    },
+    {
+      "name": "3. Get Article by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    },
+    {
+      "name": "4. Update Article by ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Panduan Lengkap Microservice Golang untuk Pemula\",\n  \"content\": \"Artikel ini telah diperbarui untuk menjelaskan langkah praktis membangun layanan backend menggunakan Golang dan MySQL. Validasi input dilakukan sebelum data disimpan ke database agar integritas data tetap terjaga, mulai dari panjang judul minimal dua puluh karakter, isi artikel minimal dua ratus karakter, kategori minimal tiga karakter, serta status yang valid.\",\n  \"category\": \"Backend\",\n  \"status\": \"draft\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    },
+    {
+      "name": "5. Delete Article by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    }
+  ]
+}
