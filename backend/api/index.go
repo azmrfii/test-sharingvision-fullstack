@@ -68,6 +68,18 @@ func getHandler() (http.Handler, error) {
 }
 
 func Handler(w http.ResponseWriter, r *http.Request) {
+	defer func() {
+		if rec := recover(); rec != nil {
+			log.Printf("panic recovered: %v", rec)
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusInternalServerError)
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"error": "Internal panic",
+				"panic": rec,
+			})
+		}
+	}()
+
 	h, err := getHandler()
 	if err != nil {
 		log.Printf("init error: %v", err)
