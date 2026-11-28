@@ -17,6 +17,7 @@ export function ArticleFormPage() {
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
   const [category, setCategory] = useState('')
+  const [currentStatus, setCurrentStatus] = useState<ArticleStatus | null>(null)
   const [loading, setLoading] = useState(isEdit)
   const [submitting, setSubmitting] = useState(false)
   const [generalError, setGeneralError] = useState('')
@@ -27,6 +28,7 @@ export function ArticleFormPage() {
       setTitle('')
       setContent('')
       setCategory('')
+      setCurrentStatus(null)
       setFieldErrors({})
       setGeneralError('')
       setLoading(false)
@@ -47,6 +49,7 @@ export function ArticleFormPage() {
         setTitle(article.title)
         setContent(article.content)
         setCategory(article.category)
+        setCurrentStatus(article.status)
       })
       .catch((err) => {
         setGeneralError(err instanceof Error ? err.message : 'Gagal memuat artikel')
@@ -122,6 +125,12 @@ export function ArticleFormPage() {
       <div className="page-header">
         <h1>{isEdit ? 'Edit Article' : 'Add New'}</h1>
       </div>
+
+      {isEdit && currentStatus === 'thrash' && (
+        <p className="tab-hint">
+          Artikel ini sedang berada di Trashed. Pilih Publish atau Draft untuk memulihkannya.
+        </p>
+      )}
 
       {generalError && <div className="alert-error">{generalError}</div>}
 

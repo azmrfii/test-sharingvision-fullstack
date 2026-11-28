@@ -106,6 +106,12 @@ body {
   font-weight: 400;
 }
 
+.tab-hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #57606a;
+}
+
 .table-wrap {
   background: #ffffff;
   border: 1px solid #d8dee4;

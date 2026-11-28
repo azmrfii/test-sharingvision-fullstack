@@ -92,6 +92,12 @@ export function AllPostsPage() {
         ))}
       </div>
 
+      {activeTab === 'thrash' && (
+        <p className="tab-hint">
+          Klik ikon edit untuk mengubah atau memulihkan artikel ke Published/Drafts, atau ikon hapus untuk menghapus permanen.
+        </p>
+      )}
+
       {error && <div className="alert-error">{error}</div>}
 
       {loading ? (
@@ -123,7 +129,7 @@ export function AllPostsPage() {
                         <button
                           type="button"
                           className="icon-btn"
-                          title="Edit"
+                          title={activeTab === 'thrash' ? 'Edit / Pulihkan artikel' : 'Edit artikel'}
                           aria-label={`Edit ${article.title}`}
                           onClick={() => navigate(`/edit/${article.id}`)}
                           disabled={busyId === article.id}
