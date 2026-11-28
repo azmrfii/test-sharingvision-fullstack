@@ -2,6 +2,8 @@
 
 Aplikasi fullstack untuk manajemen artikel (Post Article) menggunakan Golang, MySQL, dan React TypeScript.
 
+- **Live Frontend**: https://sharingvision-article-web.vercel.app
+- **Live Backend API**: https://sharingvision-article-api.vercel.app
 - **Backend**: Golang (`net/http`) + MySQL
 - **Frontend**: React + TypeScript (Vite)
 - **Postman Collection**: `postman/Sharing_Vision_Article_API.postman_collection.json`
